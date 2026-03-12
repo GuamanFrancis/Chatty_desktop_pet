@@ -313,12 +313,14 @@ func _process(delta):
 		falling_velocity.y = velocity.y
 		$AnimatedSprite2D.rotation = 0
 		animation_selector = 0
-		if (calculate_x_acceleration() != 0 or calculate_y_acceleration() != 0) and (x_speed_array.size() == 10 or y_speed_array.size() == 10) and flinging == false and dragged_long == true:
+		var accel_x = calculate_x_acceleration()
+		var accel_y = calculate_y_acceleration()
+		if (accel_x != 0 or accel_y != 0) and (x_speed_array.size() == 10 or y_speed_array.size() == 10) and flinging == false and dragged_long == true:
 			dragged_long = false
-			if calculate_x_acceleration() != 0:
-				flinging_velocity_x = calculate_x_acceleration()
-			if calculate_y_acceleration() != 0:
-				flinging_velocity_y = calculate_y_acceleration() 
+			if accel_x != 0:
+				flinging_velocity_x = accel_x
+			if accel_y != 0:
+				flinging_velocity_y = accel_y
 			flinging = true
 	if sticked_side == false:
 		if sticked_top == false:
